@@ -4,8 +4,8 @@ USE healthcare;
 
 CREATE TABLE dashboard (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    name VARCHAR(100),
-    age INT,
+    name VARCHAR(100) default 'user1',
+    age INT default 18,
     height FLOAT,
     weight FLOAT,
     blood_pressure VARCHAR(20),
