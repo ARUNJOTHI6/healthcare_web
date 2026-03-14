@@ -1,0 +1,43 @@
+<html>
+<body>
+
+<h2>Medical Shops - Hosur</h2>
+
+<a href="/">Home</a> |
+<a href="/checkups">Checkup</a>| 
+<a href="/dashboard">Dashboard</a> |
+<a href="/doctors">Doctors List</a> |
+<a href="/medical">Medical Shops</a>
+
+<h3>Add MEDICALS</h3>
+
+<form action="/add_medicals" method="post">
+
+
+shop name <input type="text" name="shop_name"><br>
+phone <input type="number" name="phone"><br>
+
+<input type="submit">
+
+</form>
+
+<table border="1">
+
+<tr>
+<th>Shop Name</th>
+<th>Phone</th>
+</tr>
+
+{% for i in data %}
+
+<tr>
+<td>{{i[1]}}</td>
+<td>{{i[2]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>

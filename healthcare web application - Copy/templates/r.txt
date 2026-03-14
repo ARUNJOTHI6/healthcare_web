@@ -1,0 +1,44 @@
+# DASHBOARD PAGE
+@app.route("/dashboard")
+def dashboard():
+    cursor.execute("SELECT * FROM dashboard")
+    data = cursor.fetchall()
+    return render_template("dashboard.html", data=data)
+
+@app.route("/add_dashboard", methods=["POST"])
+def add_dashboard():
+    
+    height = request.form["height"]
+    weight = request.form["weight"]
+    bp = request.form["bp"]
+    bg = request.form["bg"]
+    bl = request.form["bl"]
+    doctor = request.form["doctor"]
+    water = request.form["water"]
+    steps = request.form["steps"]
+
+    sql = """INSERT INTO dashboard
+    (height,weight,blood_pressure,blood_group,blood_level,refered_doctor,water_level,steps_count)
+    VALUES(%s,%s,%s,%s,%s,%s,%s,%s)"""
+
+    cursor.execute(sql,(height,weight,bp,bg,bl,doctor,water,steps))
+    db.commit()
+
+    return redirect("/dashboard")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

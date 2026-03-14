@@ -1,0 +1,48 @@
+<html>
+<body>
+
+<h2>DASHBOARD</h2>
+
+<a href="/">Home</a> |
+<a href="/checkups">Checkup</a>| 
+<a href="/dashboard">Dashboard</a> |
+<a href="/doctors">Doctors List</a> |
+<a href="/medical">Medical Shops</a>
+
+<table border="1">
+
+<tr>
+<th>name</th>
+<th>age</th>
+<th>height</th>
+<th>weight</th>
+<th>blood_pressure</th>
+<th>blood_group</th>
+<th>blood_level</th>
+<th>refered_doctor</th>
+<th>water_level</th>
+<th>steps_count</th>
+<th>date</th>
+</tr>
+
+{% for i in data %}
+
+<tr>
+<td>{{i[1]}}</td>
+<td>{{i[2]}}</td>
+<td>{{i[3]}}</td>
+<td>{{i[4]}}</td>
+<td>{{i[5]}}</td>
+<td>{{i[6]}}</td>
+<td>{{i[7]}}</td>
+<td>{{i[8]}}</td>
+<td>{{i[9]}}</td>
+<td>{{i[10]}}</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+</body>
+</html>
